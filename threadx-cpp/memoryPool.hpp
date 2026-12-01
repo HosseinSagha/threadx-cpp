@@ -66,6 +66,8 @@ template <Ulong Size> auto BytePool<Size>::name() const -> std::string_view
 template <Ulong BlockSize, Ulong Blocks> class BlockPool final : Native::TX_BLOCK_POOL
 {
   public:
+    template <class Pool, typename T> friend class Allocator;
+
     [[nodiscard]] static consteval auto blockSize() -> Ulong;
     [[nodiscard]] static consteval auto isBytePool() -> bool;
 
